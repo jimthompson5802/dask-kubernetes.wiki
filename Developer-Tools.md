@@ -1,4 +1,5 @@
 # Setup for development:
+## Repos for development
 For development install `dask-kubernetes` as an editable package after cloning repo, i.e., `pip install -e dask-kubernetes`
 ```
 # set up for dask-kubernetes development
@@ -21,6 +22,11 @@ git clone https://github.com/jimthompson5802/kubeflow_lab \
 # install for dask jupyterlab extension (assume JL 3+)
 pip install dask-labextension
 ```
+
+## VSCode Extensions
+* GIT Extension Pack
+* Bookmarks
+
 
 # Command to monitor/clean-up DASK related k8s objects
 ```
