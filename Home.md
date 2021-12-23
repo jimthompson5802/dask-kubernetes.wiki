@@ -4,6 +4,8 @@
   * `0.2.0-dev0` (Currently active)
   * `0.2.0-dev1` Once this completes, should be in position to submit PR to DASK project.
 
+* Development occurring on [`enable-kubeflow`](https://github.com/jimthompson5802/dask-kubernetes/tree/enable-kubeflow) branch.
+
 * Added `kubeflow` section to `dask-kubernetes`'s `kubenetes.yaml` template file.
 
 * Added boolean parameter (`kubeflow`) to `KubeCluster` class to indicate whether `kubeflow` is active or not.  Default value is `False`.  Two helper functions defined to facilitate processing:
