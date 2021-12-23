@@ -1,8 +1,10 @@
 # Notes
 
-* Added `kubeflow` section to `dask-kubernetes` YAML template file.
+* Added `kubeflow` section to `dask-kubernetes`'s `kubenetes.yaml` template file.
 
-* Added helper functions (`is_kubeflow_enabled()`) 
+* Added boolean parameter (`kubeflow`) to `KubeCluster` class to indicate whether `kubeflow` is active or not.  Default value is `False`.  Two helper functions defined to facilitate processing:
+  * `set_kubeflow_support()`
+  * `is_kubeflow_support_enabled()`
 
 * A race condition exists between creating custom `istio` objects, such as `EnvoyFilter` and using DASK k8s objects such as the Scheduler pod.  Currently using a simple time delay (5 seconds) after defining `EnvoyFilter` to allow the object to be fully operational.   Without this delay, DASK client/workers attempt to connect to scheduler and a timeout error occurs.  Need to look for alternative coordination mechanism that will not be affected by workload.
 
