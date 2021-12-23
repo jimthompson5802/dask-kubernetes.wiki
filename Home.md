@@ -1,0 +1,13 @@
+# Notes
+
+* Added `kubeflow` section to `dask-kubernetes` YAML template file.
+
+* Added helper functions (`is_kubeflow_enabled()`) 
+
+* A race condition exists between creating custom `istio` objects, such as `EnvoyFilter` and using DASK k8s objects such as the Scheduler pod.  Currently using a simple time delay (5 seconds) after defining `EnvoyFilter` to allow the object to be fully operational.   Without this delay, DASK client/workers attempt to connect to scheduler and a timeout error occurs.  Need to look for alternative coordination mechanism that will not be affected by workload.
+
+* Test DASK Labextension.  Does not work yet.  Tried several fixes: 
+  * such as defining an `EnvoyFilter` just for the scheduler dashboard UI.  Did not work.
+
+
+* Renamed scheduler and dashboard port, `comm` to `tcp-comm` and `dashboard` to `http-dashboard`) to comply with `istio` convention.  Need to test on vanilla k8s cluster to ensure no adverse regressions.
