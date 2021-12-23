@@ -20,6 +20,8 @@ git clone https://github.com/jimthompson5802/kubeflow_lab \
   && popd
 ```
 ```
+pip install jupyter-server-proxy
+
 # install for dask jupyterlab extension (assume JL 3+)
 pip install dask-labextension
 ```
