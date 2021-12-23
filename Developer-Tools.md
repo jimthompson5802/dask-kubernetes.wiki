@@ -1,4 +1,5 @@
 # Setup for development:
+For development install `dask-kubernetes` as an editable package after cloning repo, i.e., `pip install -e dask-kubernetes`
 ```
 # set up for dask-kubernetes development
 git clone https://github.com/jimthompson5802/kubeflow_lab \
