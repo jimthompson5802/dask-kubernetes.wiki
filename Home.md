@@ -1,5 +1,7 @@
 # Notes
 
+* Kanban for current status can be found [here](https://github.com/jimthompson5802/dask_kubeflow/projects/1).
+
 * Added `kubeflow` section to `dask-kubernetes`'s `kubenetes.yaml` template file.
 
 * Added boolean parameter (`kubeflow`) to `KubeCluster` class to indicate whether `kubeflow` is active or not.  Default value is `False`.  Two helper functions defined to facilitate processing:
