@@ -18,7 +18,8 @@ git clone https://github.com/jimthompson5802/kubeflow_lab \
   && pushd dask_kubeflow \
   && git config credential.helper 'cache --timeout=7200' \
   && popd
-
+```
+```
 # install for dask jupyterlab extension (assume JL 3+)
 pip install dask-labextension
 ```
