@@ -1,6 +1,8 @@
 # Notes
 
-* Kanban for current status can be found [here](https://github.com/jimthompson5802/dask_kubeflow/projects/1).
+* Kanban for current status can be found [here](https://github.com/jimthompson5802/dask_kubeflow/projects/1).  Two releases planned:
+  * `0.2.0-dev0` (Currently active)
+  * `0.2.0-dev1` Once this completes, should be in position to submit PR to DASK project.
 
 * Added `kubeflow` section to `dask-kubernetes`'s `kubenetes.yaml` template file.
 
