@@ -69,6 +69,8 @@ alias show_dask='echo ">>pods:" && kubectl get pod -l app=dask \
 # Testing and Debugging Tools
 
 ## Jupyterlab in a vanilla docker container
+* port 8888: Notebook Server
+* port 8787: DASK Scheduler Dashboard
 ```
 docker run -p 8888:8888 -p 8787:8787 -e JUPYTER_ENABLE_LAB=yes  jupyter/scipy-notebook
 
