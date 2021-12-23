@@ -65,3 +65,11 @@ alias show_dask='echo ">>pods:" && kubectl get pod -l app=dask \
   && echo -e "\n>>virtualservice:" && kubectl get virtualservice -l app=dask'
 
 ```
+
+# Testing and Debugging Tools
+
+## Jupyterlab in a vanilla docker container
+```
+docker run -p 8888:8888 -p 8787:8787 -e JUPYTER_ENABLE_LAB=yes  jupyter/scipy-notebook
+
+```
