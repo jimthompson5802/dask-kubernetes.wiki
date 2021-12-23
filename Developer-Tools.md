@@ -53,10 +53,13 @@ pip install dask-labextension
 # helper commands to monitor and clean up dask related objects
 alias clean_dask='kubectl delete pod -l app=dask \
   && kubectl delete svc -l app=dask \
-  && kubectl delete envoyfilter -l app=dask'
+  && kubectl delete envoyfilter -l app=dask \
+  && kubectl delete virtualservice -l app=dask'
+ 
 
 alias show_dask='kubectl get pod -l app=dask \
   && kubectl get svc -l app=dask \
-  && kubectl get envoyfilter -l app=dask'
+  && kubectl get envoyfilter -l app=dask \
+  && kubectl get virtualservice -l app=dask'
 
 ```
