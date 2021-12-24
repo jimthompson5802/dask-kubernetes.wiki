@@ -66,6 +66,12 @@ alias show_dask='echo ">>pods:" && kubectl get pod -l app=dask \
 
 ```
 
+# k8s port-forwarding
+```
+# update with specific <dask-service-name>
+kubectl port-forward svc/<dask-service-name> -n kubeflow-user  9080:8787 &
+```
+
 # Testing and Debugging Tools
 
 ## Jupyterlab in a vanilla docker container
