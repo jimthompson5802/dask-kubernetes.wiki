@@ -1,4 +1,4 @@
-# Notes
+# Overview
 
 * Kanban for current status can be found [here](https://github.com/jimthompson5802/dask_kubeflow/projects/1).  Two releases planned:
   * `0.2.0-dev0` (Currently active)
@@ -13,6 +13,7 @@
   * `is_kubeflow_support_enabled()`
 
 * A race condition exists between creating custom `istio` objects, such as `EnvoyFilter` and using DASK k8s objects such as the Scheduler pod.  Currently using a simple time delay (5 seconds) after defining `EnvoyFilter` to allow the object to be fully operational.   Without this delay, DASK client/workers attempt to connect to scheduler and a timeout error occurs.  Need to look for alternative coordination mechanism that will not be affected by workload.
+  * Removed time delay, unable to generate timeout exception.  Will need to monitor this.
 
 * Test DASK Labextension.  Does not work yet.  Tried several fixes: 
   * such as defining an `EnvoyFilter` just for the scheduler dashboard UI.  Did not work.
