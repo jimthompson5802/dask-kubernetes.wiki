@@ -17,6 +17,7 @@
 * Test DASK Labextension.  Does not work yet.  Tried several fixes: 
   * such as defining an `EnvoyFilter` just for the scheduler dashboard UI.  Did not work.
   * tested in vanilla docker container with docker image `jupyter/scipy-notebook`.  Although DASK works, the labextension does not work.  This should eliminate `k8s` and `kubeflow` as root cause.
+  * Opened [issue](https://github.com/dask/dask-labextension/issues/222) with the project.
 
 
 * Renamed scheduler and dashboard port, `comm` to `tcp-comm` and `dashboard` to `http-dashboard`) to comply with `istio` convention.  Need to test on vanilla k8s cluster to ensure no adverse regressions.
