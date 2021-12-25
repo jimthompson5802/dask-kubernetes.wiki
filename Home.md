@@ -20,5 +20,7 @@
   * tested in vanilla docker container with docker image `jupyter/scipy-notebook`.  Although DASK works, the labextension does not work.  This should eliminate `k8s` and `kubeflow` as root cause.
   * Opened [issue](https://github.com/dask/dask-labextension/issues/222) with the project.
 
+* Enabled external DASK scheduler UI service. Given `dask-kubernetes` current design for cluster naming, using the scheduler UI requires accounting for the dynamic cluster names.  This solution is OK for current testing but not long-term sustainable.  Best solution is `dask-labextension`.
+
 
 * Renamed scheduler and dashboard port, `comm` to `tcp-comm` and `dashboard` to `http-dashboard`) to comply with `istio` convention.  Need to test on vanilla k8s cluster to ensure no adverse regressions.
