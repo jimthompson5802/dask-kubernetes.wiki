@@ -34,7 +34,7 @@ pip install dask-labextension
 ```
 
 ## Jupyter server proxy
-This installed was part of `dask-labextension`.  If needed separately
+This installed as part of `dask-labextension`.  If needed separately
 ```
 pip install jupyter-server-proxy
 ```
