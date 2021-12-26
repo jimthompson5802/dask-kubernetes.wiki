@@ -33,12 +33,6 @@ Install for dask jupyterlab extension (assume JL 3+)
 pip install dask-labextension
 ```
 
-## Jupyter server proxy
-This installed as part of `dask-labextension`.  If needed separately
-```
-pip install jupyter-server-proxy
-```
-
 
 ## VSCode Extensions
 * GIT Extension Pack
@@ -120,6 +114,11 @@ Accessing the DASK Scheduler dashboard via external browser.  Log message from `
 ```
 
 ## Debugging Jupyter Server Proxy issues
+To install
+```
+pip install jupyter-server-proxy
+```
+
 ```
 # sample command to access test service behind proxy
 curl -vvL http://127.0.0.1:8888/lab/proxy/5000; echo
