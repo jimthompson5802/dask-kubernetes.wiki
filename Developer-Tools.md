@@ -66,7 +66,13 @@ alias show_dask='echo ">>pods:" && kubectl get pod -l app=dask \
 
 ```
 
-# k8s port-forwarding
+# Package build
+cd to `dask-kubernetes` root directory.  Build both source and binary distributions.
+```
+python setup.py sdist bdist_wheel
+```
+
+# k8s port-forwarding for dask scheduler dashboard
 ```
 # update with specific <dask-service-name>
 kubectl port-forward svc/<dask-service-name> -n kubeflow-user  9080:8787 &
