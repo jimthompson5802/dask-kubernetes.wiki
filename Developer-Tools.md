@@ -91,7 +91,7 @@ Accessing the DASK Scheduler dashboard via external browser.  Log message from `
 ## Debugging Jupyter Server Proxy issues
 ```
 # sample command to access test service behind proxy
-curl -vvL http://127.0.0.1:8888/lab/tree/proxy/5000; echo
+curl -vvL http://127.0.0.1:8888/lab/proxy/5000; echo
 ```
 ```
 # Sample Flask app
