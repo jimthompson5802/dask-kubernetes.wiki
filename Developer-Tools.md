@@ -67,7 +67,11 @@ alias show_dask='echo ">>pods:" && kubectl get pod -l app=dask \
 ```
 
 # Package build
-cd to `dask-kubernetes` root directory.  Build both source and binary distributions.
+cd to `dask-kubernetes` root directory.  Build both source and binary distributions.  
+
+If `build` and `dist` directories exist from prior build, delete the directories. 
+
+Built packages will be found in `dist` directory.
 ```
 python setup.py sdist bdist_wheel
 ```
