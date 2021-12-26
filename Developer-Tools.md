@@ -19,12 +19,26 @@ git clone https://github.com/jimthompson5802/kubeflow_lab \
   && git config credential.helper 'cache --timeout=7200' \
   && popd
 ```
-```
-pip install jupyter-server-proxy
 
-# install for dask jupyterlab extension (assume JL 3+)
+## Install from GitHub
+Branch: `enable-kubeflow`
+```
+pip install -e git+https://github.com/jimthompson5802/dask-kubernetes.git@enabe-kubeflow#egg=dask_kubernetes
+```
+
+
+## dask-labextension
+Install for dask jupyterlab extension (assume JL 3+)
+```
 pip install dask-labextension
 ```
+
+## Jupyter server proxy
+This installed was part of `dask-labextension`.  If needed separately
+```
+pip install jupyter-server-proxy
+```
+
 
 ## VSCode Extensions
 * GIT Extension Pack
