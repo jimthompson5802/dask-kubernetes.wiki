@@ -87,3 +87,29 @@ Accessing the DASK Scheduler dashboard via external browser.  Log message from `
 ```
 [2021-12-24T20:10:00.990Z] "GET /apps/kubeflow-user/dask/ HTTP/1.1" 503 NR cluster_not_found - "-" 0 0 1 - "10.42.0.30" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/96.0.4664.110 Safari/537.36" "e0a0f958-8410-913c-92fb-c4129b58d0af" "localhost:8080" "-" - - 127.0.0.1:8080 127.0.0.1:49678 - -
 ```
+
+## Debugging Jupyter Server Proxy issues
+```
+# sample command to access test service behind proxy
+curl -vvL http://127.0.0.1:8888/lab/tree/proxy/5000; echo
+```
+```
+# Sample Flask app
+from flask import Flask
+app = Flask(__name__)
+
+
+@app.route('/')
+def hello_world():
+    return 'Hello World'
+
+app.run()
+```
+
+Test bed for testing Jupyter server proxy
+```
+docker run --rm -p 8888:8888 -p 8787:8787 \
+  -e JUPYTER_ENABLE_LAB=yes \
+  jupyter/scipy-notebook:lab-3.2.5 \
+  /usr/local/bin/start-notebook.sh --NotebookApp.token='' --NotebookApp.password=''
+```
