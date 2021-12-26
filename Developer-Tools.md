@@ -23,7 +23,7 @@ git clone https://github.com/jimthompson5802/kubeflow_lab \
 ## Install from GitHub
 Branch: `enable-kubeflow`
 ```
-pip install -e git+https://github.com/jimthompson5802/dask-kubernetes.git@enabe-kubeflow#egg=dask_kubernetes
+pip install git+https://github.com/jimthompson5802/dask-kubernetes.git@enabe-kubeflow#egg=dask_kubernetes
 ```
 
 
