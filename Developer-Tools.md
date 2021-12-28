@@ -115,7 +115,7 @@ Accessing the DASK Scheduler dashboard via external browser.  Log message from `
 ```
 
 ## Debugging Jupyter Server Proxy issues
-* **KEY LESSON**: `jupyter-server-proxy` package cannot be installed after container starts.  This package must be backed into the image for when `jupyterlab` starts.
+* **KEY LESSON**: `jupyter-server-proxy` package cannot be installed after container starts.  This package must be baked into the image for when `jupyterlab` starts.  This implies `dask-labextension` will need to be baked into the image.
 
 * Do not have to expose the internal port, e.g., 5000
 * Can turn off authentication.
