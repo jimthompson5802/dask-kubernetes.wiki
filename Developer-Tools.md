@@ -32,6 +32,7 @@ Install for dask jupyterlab extension (assume JL 3+)
 ```
 pip install dask-labextension
 ```
+Reference: Example of working [`dask-labextension` in Docker container](https://jupyter-docker-stacks.readthedocs.io/en/latest/using/recipes.html#dask-jupyterlab-extension).
 
 
 ## VSCode Extensions
