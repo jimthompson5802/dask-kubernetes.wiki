@@ -139,11 +139,11 @@ app.run()
 
 Test bed for testing Jupyter server proxy
 ```
-docker run --rm -p 8888:8888 -p 8787:8787 \
+docker run --rm -p 8888:8888 -p 8787:8787 -p 5000:5000 \
   -e JUPYTER_ENABLE_LAB=yes \
   --name jupyterlab \
   jupyter/scipy-notebook:lab-3.2.5 \
-  /usr/local/bin/start-notebook.sh --ServerApp.token='' --ServerApp.password=''
+  /usr/local/bin/start-notebook.sh 
 ```
 
 ```
