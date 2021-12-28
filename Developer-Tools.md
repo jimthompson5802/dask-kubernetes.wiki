@@ -28,10 +28,8 @@ pip install git+https://github.com/jimthompson5802/dask-kubernetes.git@enable-ku
 
 
 ## dask-labextension
-Install for dask jupyterlab extension (assume JL 3+)
-```
-pip install dask-labextension
-```
+Install for dask jupyterlab extension (assume JL 3+) must be burned into the jupyter notebook image launched by the user.
+
 Reference: Example of working [`dask-labextension` in Docker container](https://jupyter-docker-stacks.readthedocs.io/en/latest/using/recipes.html#dask-jupyterlab-extension).
 
 
