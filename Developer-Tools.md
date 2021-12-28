@@ -146,7 +146,7 @@ app.run()
 
 FROM jupyter/scipy-notebook:latest
 
-# Install the Dask dashboard
+# jupyter-server-proxy must be baked into the image
 RUN pip install --quiet --no-cache-dir flask jupyter-server-proxy && \
     fix-permissions "${CONDA_DIR}" && \
     fix-permissions "/home/${NB_USER}"
