@@ -114,7 +114,7 @@ Accessing the DASK Scheduler dashboard via external browser.  Log message from `
 [2021-12-24T20:10:00.990Z] "GET /apps/kubeflow-user/dask/ HTTP/1.1" 503 NR cluster_not_found - "-" 0 0 1 - "10.42.0.30" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/96.0.4664.110 Safari/537.36" "e0a0f958-8410-913c-92fb-c4129b58d0af" "localhost:8080" "-" - - 127.0.0.1:8080 127.0.0.1:49678 - -
 ```
 
-## `dask-labextenion`
+## `dask-labextension`
 * Based on local testing docker container, port 8787 needs to be exposed for `dask-labextension` to see cluster created by notebook and not created by `dask-labextension`.
 
 ## Debugging Jupyter Server Proxy issues
