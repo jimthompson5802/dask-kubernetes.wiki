@@ -115,10 +115,10 @@ Accessing the DASK Scheduler dashboard via external browser.  Log message from `
 ```
 
 ## Debugging Jupyter Server Proxy issues
-To install
-```
-pip install jupyter-server-proxy
-```
+* **KEY LESSON**: `jupyter-server-proxy` package cannot be installed after container starts.  This package must be backed into the image for when `jupyterlab` starts.
+
+* Do not have to expose the internal port, e.g., 5000
+* Can turn off authentication.
 
 ```
 # sample command to access test service behind proxy
@@ -137,20 +137,38 @@ def hello_world():
 app.run()
 ```
 
-Test bed for testing Jupyter server proxy
+`Dockerfile_jsp`
 ```
-docker run --rm -p 8888:8888 -p 8787:8787 -p 5000:5000 \
-  -e JUPYTER_ENABLE_LAB=yes \
-  --name jupyterlab \
-  jupyter/scipy-notebook:lab-3.2.5 \
-  /usr/local/bin/start-notebook.sh 
+# Start from a core stack version
+# docker build -t jupyter/scipy-jsp:latest -f Dockerfile_jsp .
+# docker run -it --rm -p 8888:8888 jupyter/scipy-jsp:latest
+
+
+FROM jupyter/scipy-notebook:latest
+
+# Install the Dask dashboard
+RUN pip install --quiet --no-cache-dir flask jupyter-server-proxy && \
+    fix-permissions "${CONDA_DIR}" && \
+    fix-permissions "/home/${NB_USER}"
+
+ENTRYPOINT ["jupyter", "lab", "--ip=0.0.0.0"]
 ```
 
+Test bed for testing Jupyter server proxy w/o authentication required
+
 ```
-docker run --rm -p 8888:8888 -p 8787:8787 \
+docker run --rm -p 8888:8888 \
   -e JUPYTER_ENABLE_LAB=yes \
   --name jupyterlab \
-  jupyter/scipy-notebook:lab-3.2.5 \
-  /usr/local/bin/start-notebook.sh --ServerApp.token='' --ServerApp.password='' \
-  --ServerProxy.servers="ServerProxy.servers = {'hello-world': {'command': ['python', '/home/jovyan/flask_hello_world.py']}}"
+  jupyter/scipy-jsp:latest --ServerApp.token='' --ServerApp.password=''
 ```
+
+Test bed for testing Jupyter server proxy w authentication required
+
+```
+docker run --rm -p 8888:8888 \
+  -e JUPYTER_ENABLE_LAB=yes \
+  --name jupyterlab \
+  jupyter/scipy-jsp:latest
+```
+
