@@ -14,3 +14,8 @@ kubectl patch svc istio-ingressgateway -n istio-system -p '{"spec":{"type":"Node
 ```
  docker exec -it k3d-kubeflow-server-0 ls -lh /var/lib/rancher/k3s/server/db
 ```
+
+# scratchpad
+```
+k-get vs dex -n auth -o jsonpath='{.spec.gateways[0]}'
+```
