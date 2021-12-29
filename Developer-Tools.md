@@ -173,3 +173,5 @@ docker run --rm -p 8888:8888 \
   jupyter/scipy-jsp:latest
 ```
 
+## Debugging `istio`
+Using the [`istio` sample application](https://istio.io/latest/docs/setup/getting-started/) to debug service access. 
