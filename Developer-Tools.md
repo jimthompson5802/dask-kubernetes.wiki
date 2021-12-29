@@ -179,4 +179,6 @@ Using the [`istio` sample application](https://istio.io/latest/docs/setup/gettin
 Due to `k3d` container implementation, using these port mappings:
 * host 8081 to `k3d` port 80 on load balancer
 
-Using "Other Platforms" instructions for setting access through loadbalancer.
+Using "Other Platforms" instructions for setting access through loadbalancer.  However, set these environment variables this way:
+* `export INGRESS_HOST=localhost`
+* `export INGRESS_PORT=8081`  
