@@ -182,3 +182,17 @@ Due to `k3d` container implementation, using these port mappings:
 Using "Other Platforms" instructions for setting access through loadbalancer.  However, set these environment variables this way:
 * `export INGRESS_HOST=localhost`
 * `export INGRESS_PORT=8081`  
+
+### istio kiali dashboard
+To install
+```
+kubectl apply -f samples/addons
+kubectl rollout status deployment/kiali -n istio-system
+
+```
+
+To show dashboard
+```
+istioctl dashboard kiali
+
+```
