@@ -184,7 +184,7 @@ Using "Other Platforms" instructions for setting access through loadbalancer.  H
 * `export INGRESS_PORT=8081`  
 
 ### istio kiali dashboard
-To install
+To install, cd to istio directory
 ```
 kubectl apply -f samples/addons
 kubectl rollout status deployment/kiali -n istio-system
