@@ -178,3 +178,5 @@ Using the [`istio` sample application](https://istio.io/latest/docs/setup/gettin
 
 Due to `k3d` container implementation, using these port mappings:
 * host 8081 to `k3d` port 80 on load balancer
+
+Using "Other Platforms" instructions for setting access through loadbalancer.
