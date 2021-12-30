@@ -5,6 +5,8 @@ Development performed on MacOS using [`k3d`](https://k3d.io) for the `k8s` clust
 ```
 kubectl patch svc istio-ingressgateway -n istio-system -p '{"spec":{"type":"LoadBalancer"}}'
 ```
+This should allow access to `k3d` `kubeflow` cluster via browser with URL `http://localhost:8080`.
+
 To change back to NodePort
 ```
 kubectl patch svc istio-ingressgateway -n istio-system -p '{"spec":{"type":"NodePort"}}'
@@ -13,9 +15,4 @@ kubectl patch svc istio-ingressgateway -n istio-system -p '{"spec":{"type":"Node
 # Monitor size of state.db used by `k3s` server
 ```
  docker exec -it k3d-kubeflow-server-0 ls -lh /var/lib/rancher/k3s/server/db
-```
-
-# scratchpad
-```
-k-get vs dex -n auth -o jsonpath='{.spec.gateways[0]}'
 ```
