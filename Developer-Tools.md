@@ -184,7 +184,7 @@ istioctl dashboard kiali
 ## Useful alias
 ### List all not ready pods
 ```
-alias ls-notready='kubectl get pod -A'
+alias ls-notready='kubectl get pod -A | grep -v Run'
 ```
 
 ### Monitor/clean-up DASK related k8s objects
