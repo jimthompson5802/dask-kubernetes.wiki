@@ -57,22 +57,6 @@ Reference: Example of working [`dask-labextension` in Docker container](https://
 }
 ```
 
-# Command to monitor/clean-up DASK related k8s objects
-```
-# helper commands to monitor and clean up dask related objects
-alias clean_dask='echo ">>pods:" && kubectl delete pod -l app=dask \
-  && echo -e "\n>>services:" && kubectl delete svc -l app=dask \
-  && echo -e "\n>>envoyfilter:" && kubectl delete envoyfilter -l app=dask \
-  && echo -e "\n>>virtualservice:" && kubectl delete virtualservice -l app=dask'
- 
-
-alias show_dask='echo ">>pods:" && kubectl get pod -l app=dask \
-  && echo -e "\n>>services:" && kubectl get svc -l app=dask \
-  && echo -e "\n>>envoyfilter:" && kubectl get envoyfilter -l app=dask \
-  && echo -e "\n>>virtualservice:" && kubectl get virtualservice -l app=dask'
-
-```
-
 # Build Package
 ## Build distribution files
 cd to `dask-kubernetes` root directory.  Build both source and binary distributions.  If `build` and `dist` directories exist from prior build, delete the directories. Built packages will be found in `dist` directory.
@@ -195,4 +179,26 @@ To show dashboard
 ```
 istioctl dashboard kiali
 
+```
+
+## Useful alias
+List all not ready pods
+```
+alias ls-notready='kubectl get pod -A'
+```
+
+## Monitor/clean-up DASK related k8s objects
+```
+# alias to see dask related resources 
+alias show_dask='echo ">>pods:" && kubectl get pod -l app=dask \
+  && echo -e "\n>>services:" && kubectl get svc -l app=dask \
+  && echo -e "\n>>envoyfilter:" && kubectl get envoyfilter -l app=dask \
+  && echo -e "\n>>virtualservice:" && kubectl get virtualservice -l app=dask'
+
+# alias to manually delete dask related resources
+alias clean_dask='echo ">>pods:" && kubectl delete pod -l app=dask \
+  && echo -e "\n>>services:" && kubectl delete svc -l app=dask \
+  && echo -e "\n>>envoyfilter:" && kubectl delete envoyfilter -l app=dask \
+  && echo -e "\n>>virtualservice:" && kubectl delete virtualservice -l app=dask'
+ 
 ```
