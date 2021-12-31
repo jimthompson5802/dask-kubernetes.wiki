@@ -97,6 +97,9 @@ update with specific <dask-service-name>
 kubectl port-forward svc/<dask-service-name> -n kubeflow-user  9080:8787 &
 ```
 
+# Docker Image
+To address `dask-labextension` issue, created custom Docker image to use Jupyter notebook and Dask.  See [here](https://github.com/jimthompson5802/dask_kubeflow/tree/enable-kubeflow/docker) for building the docker image.  Use this custom image when running Jupyter Notebook server.
+
 # Testing and Debugging Tools
 
 ## Jupyterlab in a vanilla docker container
