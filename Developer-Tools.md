@@ -86,7 +86,7 @@ pip install dask_kubernetes-<version-identifier>.whl
 
 
 
-# k8s port-forwarding for dask scheduler dashboard
+# Connect to kubeflow via port-forwarding
 ## Kubeflow Central Dashboard
 ```
 kubectl port-forward svc/istio-ingressgateway -n istio-system 8080:80 &
