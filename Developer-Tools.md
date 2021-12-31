@@ -58,6 +58,10 @@ Reference: Example of working [`dask-labextension` in Docker container](https://
 ```
 
 # Build Package
+
+## Create Release tag
+Create git tag of the form `kubeflow-enablement-0.2.0-dev<9>`, where `<9>` is unique numeric identifier.  Push tag to `origin`.
+
 ## Build distribution files
 cd to `dask-kubernetes` root directory.  Build both source and binary distributions.  If `build` and `dist` directories exist from prior build, delete the directories. Built packages will be found in `dist` directory.
 
@@ -65,6 +69,13 @@ Execute this command to build package distribution files.
 ```
 python setup.py sdist bdist_wheel
 ```
+
+## Create Release in `origin` repo
+* Use tag created for the release
+* Specify "Pre-release" indicator.
+* Fill Release Notes
+* Add "wheel" distribution file to "Release Assets"
+
 
 ## Test distribution files
 * Create JupyterNotebook server
