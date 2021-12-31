@@ -19,3 +19,24 @@ kubectl patch svc istio-ingressgateway -n istio-system -p '{"spec":{"type":"Node
 
 # Usage Notes
 * Over time cpu utilization on `server-0` node becomes excessive for idle cluster, i.e., only system components running, no user work.  Grows from about 100% (newly created `kubeflow` cluster ) to over 400%.  Work-around is to retreate cluster and re-install kubeflow.
+
+# Random Notes
+## Build sqlite3 command
+### Ubuntu docker container to build sqlite3
+```
+docker run --rm -it ubuntu:20.04 /bin/bash
+```
+
+### Run in ubuntu container
+```
+# get required build tools
+apt-get update
+apt-get install -y build-essential unzip wget file
+
+# retrieve sqlite source code
+wget https://www.sqlite.org/2021/sqlite-amalgamation-3370100.zip
+unzip sqlite-amalgamation-3370100.zip
+
+# build  cli
+gcc -DSQLITE_THREADSAFE=0 shell.c sqlite3.c -static -s   -o sqlite3
+```
