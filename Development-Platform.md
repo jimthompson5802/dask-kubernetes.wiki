@@ -40,7 +40,7 @@ unzip sqlite-amalgamation-3370100.zip
 # build  cli
 gcc -DSQLITE_THREADSAFE=0 shell.c sqlite3.c -static -s   -o sqlite3
 ```
-After building the `sqlite3` binary, copy from ubuntu container to MBP and then copy to `k3d-kubeflow-server-0` container to compress `state.db`
+After building the `sqlite3` binary, download from ubuntu container to MBP then upload to `k3d-kubeflow-server-0` container to compress `state.db`
 ```
 sqlite3 /var/lib/rancher/k3s/server/db/state.db
 sqlite> vacuum;
