@@ -18,7 +18,7 @@
 * Test DASK Labextension.  Does not work yet.  Tried several fixes: 
   * such as defining an `EnvoyFilter` just for the scheduler dashboard UI.  Did not work.
   * tested in vanilla docker container with docker image `jupyter/scipy-notebook`.  Although DASK works, the labextension does not work.  This should eliminate `k8s` and `kubeflow` as root cause.
-  * Opened [issue](https://github.com/dask/dask-labextension/issues/222) with the project.
+  * Opened [issue](https://github.com/dask/dask-labextension/issues/222) with the project.  UPDATE:  Extension partially working.  See cited issue for resolution.  Able to use extension to start and monitor cluster.  However, extension does not recognize "remote" clusters.
 
 * Enabled external DASK scheduler UI service. Given `dask-kubernetes` current design for cluster naming, using the scheduler UI requires accounting for the dynamic cluster names.  This solution is OK for current testing but not long-term sustainable.  Best solution is `dask-labextension`.
 
