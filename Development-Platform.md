@@ -17,5 +17,5 @@ kubectl patch svc istio-ingressgateway -n istio-system -p '{"spec":{"type":"Node
  docker exec -it k3d-kubeflow-server-0 ls -lh /var/lib/rancher/k3s/server/db
 ```
 
-# Usage Notes:
-* Overtime cpu utilization on `server-0` node becomes excessive for idle cluster, i.e., only system components running, no user work.  Grows from 100% to 200% (newly created `kubeflow` cluster ) to over 400%.  Work-around is to retreate cluster.
+# Usage Notes
+* Over time cpu utilization on `server-0` node becomes excessive for idle cluster, i.e., only system components running, no user work.  Grows from 100% to 200% (newly created `kubeflow` cluster ) to over 400%.  Work-around is to retreate cluster and re-install kubeflow.
