@@ -70,13 +70,6 @@ Execute this command to build package distribution files.
 python setup.py sdist bdist_wheel
 ```
 
-## Create Release in `origin` repo
-* Use tag created for the release
-* Specify "Pre-release" indicator.
-* Fill Release Notes
-* Add "wheel" distribution file to "Release Assets"
-
-
 ## Test distribution files
 * Create JupyterNotebook server
 * Transfer binary distribution file to notebook server
@@ -84,6 +77,14 @@ python setup.py sdist bdist_wheel
 ```
 pip install dask_kubernetes-<version-identifier>.whl
 ```
+
+## Create Release in `origin` repo
+* Use tag created for the release
+* Specify "Pre-release" indicator.
+* Fill Release Notes
+* Add "wheel" distribution file to "Release Assets"
+
+
 
 # k8s port-forwarding for dask scheduler dashboard
 ```
