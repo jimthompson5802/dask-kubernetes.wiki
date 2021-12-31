@@ -18,4 +18,4 @@ kubectl patch svc istio-ingressgateway -n istio-system -p '{"spec":{"type":"Node
 ```
 
 # Usage Notes
-* Over time cpu utilization on `server-0` node becomes excessive for idle cluster, i.e., only system components running, no user work.  Grows from 100% to 200% (newly created `kubeflow` cluster ) to over 400%.  Work-around is to retreate cluster and re-install kubeflow.
+* Over time cpu utilization on `server-0` node becomes excessive for idle cluster, i.e., only system components running, no user work.  Grows from about 100% (newly created `kubeflow` cluster ) to over 400%.  Work-around is to retreate cluster and re-install kubeflow.
