@@ -1,2 +1,2 @@
-# Work w/in `istio` infrastructure
+## Work w/in `istio` infrastructure
 [Current code](https://github.com/dask/dask-kubernetes/blob/bf66618346840ccfbd35ab68df7625bf365fd3cc/dask_kubernetes/core.py#L108-L109) fails when `istio` sidecar is injected.  This creates more than one container in the pod.  API call fails not knowing which container log to retrieve.  This necessitates use of disabling istio sidecar injection.  If this is modified too retrieve specific container ("dask"?), then sidecar injection may work.
