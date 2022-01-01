@@ -29,7 +29,8 @@ pip install git+https://github.com/jimthompson5802/dask-kubernetes.git@enable-ku
 ## Install from built pre-release package
 Replace <release_id>, e.g., kubeflow-enablement-0.2.0-dev1
 ```
-pip install https://github.com/jimthompson5802/dask-kubernetes/releases/download/<release_id>/dask_kubernetes-<release_id>-py3-none-any.whl
+release_id=<release_id>
+pip install https://github.com/jimthompson5802/dask-kubernetes/releases/download/${release_id}/dask_kubernetes-${release_id}-py3-none-any.whl
 ```
 
 ## dask-labextension
