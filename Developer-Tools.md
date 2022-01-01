@@ -27,7 +27,7 @@ pip install git+https://github.com/jimthompson5802/dask-kubernetes.git@enable-ku
 ```
 
 ## Install from built pre-release package
-`pip install` from release page.
+Copy link for a [release](https://github.com/jimthompson5802/dask-kubernetes/releases) and then `pip install` using the link.
 
 ## dask-labextension
 Install for dask jupyterlab extension (assume JL 3+) must be burned into the jupyter notebook image launched by the user.
