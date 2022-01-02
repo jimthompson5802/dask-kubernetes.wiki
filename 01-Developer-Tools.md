@@ -39,6 +39,10 @@ Reference: Example of working [`dask-labextension` in Docker container](https://
 ## VSCode Extensions
 * GIT Extension Pack
 * Bookmarks
+```
+code-server --install-extension donjayamanne.git-extension-pack
+code-server --install-extension alefragnani.Bookmarks
+```
 
 ## VSCode Launch Config for Debugger
 ```
