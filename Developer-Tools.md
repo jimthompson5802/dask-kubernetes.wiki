@@ -83,6 +83,7 @@ alias clean_dask='echo ">>pods:" && kubectl delete pod -l app=dask \
 ```
 
 ## Setup port-forwards for accessing Scheduler Dashboard UI
+Limitation:  Depends on naming convention, single instance of DASK cluster and VirtualService is defined.
 ```
 dask_scheduler_name=`kubectl get vs -l app=dask -ojsonpath='{.items[0].metadata.name}'`
 kubectl port-forward -n kubeflow-user svc/${dask_scheduler_name} 9087:8787 &
