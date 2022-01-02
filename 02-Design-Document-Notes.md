@@ -1,5 +1,5 @@
 # Scope of Change
-Add support to create `istio` resources required to facilitate communications among client-scheduler-worker pods in a `kubeflow` enabled kubernetes cluster.
+Add support to create `istio` resources required to facilitate communications among client-scheduler-worker pods in a `kubeflow` enabled kubernetes cluster.  Change centered around updating the `Scheduler` class and the kubernetes YAML template file.
 
 ## Data Structures
 
