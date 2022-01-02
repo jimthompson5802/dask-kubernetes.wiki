@@ -60,13 +60,13 @@ Reference: Example of working [`dask-labextension` in Docker container](https://
 }
 ```
 
-## Useful alias commands
-### List all not ready pods
+# Useful alias commands
+## List all not ready pods
 ```
 alias ls-notready='kubectl get pod -A | grep -v Run'
 ```
 
-### Monitor/clean-up DASK related k8s objects
+## Monitor/clean-up DASK related k8s objects
 ```
 # alias to see dask related resources 
 alias show_dask='echo ">>pods:" && kubectl get pod -l app=dask \
