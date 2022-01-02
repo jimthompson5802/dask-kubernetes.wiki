@@ -15,7 +15,6 @@
   * `_create_kubeflow_resources()` if `kubeflow.enable_kubeflow_support == True` creates the k8s resources required to support `kubeflow` when Dask Scheduler object is created.
   * `_delete_kubeflow_resources()` removes `kubeflow` resources when Dask Scheduler object is terminated.
 
-
 * Added constants: `ISTIO_API_GROUP`, `ISTIO_API_VERSION_ENVOYFILTER` and `ISTIO_API_VERSION_VIRTUALSERVICE` used in creating the `istio` custom resource objects.
 
 
@@ -23,12 +22,14 @@
 ## Intermittent Timeout Exception
 A possible race condition exists between creating custom `istio` objects, such as `EnvoyFilter` and using DASK k8s objects such as the Scheduler pod.  Rare intermittent timeout exception when connecting to  DASK Scheduler.  Does not occur all the time but occurrences seem to happen on first connection in a newly created cluster.  Maybe be related to delay in downloading dask images.
 
-## `dask-labextension` and Scheduler UI Access
-* Test DASK Labextension.  Does not work yet.  Tried several fixes: 
-  * such as defining an `EnvoyFilter` just for the scheduler dashboard UI.  Did not work.
-  * tested in vanilla docker container with docker image `jupyter/scipy-notebook`.  Although DASK works, the labextension does not work.  This should eliminate `k8s` and `kubeflow` as root cause.
-  * Opened [issue](https://github.com/dask/dask-labextension/issues/222) with the project.  UPDATE:  Extension partially working.  See cited issue for resolution.  Able to use extension to start and monitor cluster.  However, extension does not recognize "remote" clusters.
+## `dask-labextension`
+`dask-labextension` works with a "local cluster" the extension creates.  However, does not work with `LocalCluster` or `KubeCluster` created clusters.
+* Using `curl` able to access both `LocalCluster` and `KubeCluster` scheduler dashboard services from within the namespace.
 
-* Enabled external DASK scheduler UI service. Given `dask-kubernetes` current design for cluster naming, using the scheduler UI requires accounting for the dynamic cluster names.  This solution is OK for current testing but not long-term sustainable.  Best solution is `dask-labextension`.
+## Scheduler Dashboard UI Access
+* Enabled external DASK scheduler UI service. Given `dask-kubernetes` current design for cluster naming, using the scheduler UI requires accounting for the dynamic cluster names.  
+* Unable to access `KubeCluster` using the browser with the `VirtualService` defined URI.
+* Using `kubectl port-forward` able to access the `KubeCluster` scheduler dashboard with a browser.
+
 
 
