@@ -41,7 +41,8 @@ Reference: Example of working [`dask-labextension` in Docker container](https://
 * Bookmarks
 ```
 code-server --install-extension donjayamanne.git-extension-pack \
-  && code-server --install-extension alefragnani.Bookmarks
+  && code-server --install-extension alefragnani.Bookmarks \
+  pip install -U pylons
 ```
 
 ## VSCode Launch Config for Debugger
