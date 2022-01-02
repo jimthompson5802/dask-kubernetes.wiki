@@ -82,6 +82,13 @@ alias clean_dask='echo ">>pods:" && kubectl delete pod -l app=dask \
  
 ```
 
+## Setup port-forwards for accessing Scheduler Dashboard UI
+```
+dask_scheduler_name=`kubectl get vs -l app=dask -ojsonpath='{.items[0].metadata.name}'`
+kubectl port-forward -n kubeflow-user svc/${dask_scheduler_name} 9087:8787 &
+kubectl port-forward -n kubeflow-user svc/${dask_scheduler_name}-ui 9080:80 &
+```
+
 
 # Build Package
 
