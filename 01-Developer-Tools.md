@@ -66,7 +66,7 @@ code-server --install-extension donjayamanne.git-extension-pack \
 ```
 
 # Development Aids
-## List all not ready pods
+## List not ready pods
 ```
 alias ls-notready='kubectl get pod -A | grep -v Run'
 ```
