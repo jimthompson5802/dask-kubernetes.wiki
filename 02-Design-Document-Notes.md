@@ -26,7 +26,7 @@
 
 # Limitations:
 ## Intermittent Timeout Exception
-A possible race condition exists between creating custom `istio` objects, such as `EnvoyFilter` and using DASK k8s objects such as the Scheduler pod.  Rare intermittent timeout exception when connecting to  DASK Scheduler.  Does not occur all the time but occurrences seem to happen on first connection in a newly created cluster.  Maybe be related to delay in downloading dask images.
+A possible race condition exists between creating custom `istio` objects, such as `EnvoyFilter` and using DASK k8s objects such as the Scheduler pod.  Rare intermittent timeout exception when connecting to  DASK Scheduler.  Does not occur all the time but occurrences seem to happen on first connection in a newly created cluster.  Possibly related to delay in downloading dask images.
 
 ## `dask-labextension`
 `dask-labextension` works with a "local cluster" the extension creates.  However, does not work with `LocalCluster` or `KubeCluster` created clusters.
