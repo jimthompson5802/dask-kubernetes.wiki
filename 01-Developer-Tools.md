@@ -42,7 +42,7 @@ Reference: Example of working [`dask-labextension` in Docker container](https://
 ```
 code-server --install-extension donjayamanne.git-extension-pack \
   && code-server --install-extension alefragnani.Bookmarks \
-  pip install -U pylint
+  && pip install -U pylint
 ```
 
 ## VSCode Launch Config for Debugger
