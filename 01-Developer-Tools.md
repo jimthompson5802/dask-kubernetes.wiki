@@ -144,6 +144,10 @@ To address `dask-labextension` issue, created custom Docker image to use Jupyter
 
 # Testing and Debugging Tools
 
+## Intermittent Timeout Exception
+A possible race condition exists between creating custom `istio` objects, such as `EnvoyFilter` and using DASK k8s objects such as the Scheduler pod.  Rare intermittent timeout exception when connecting to  DASK Scheduler.  Does not occur all the time but occurrences seem to happen on first connection in a newly created cluster.  Possibly related to delay in downloading dask images.  Added `timeout=60` to `Client()` object creation.
+
+
 ## Jupyterlab in a vanilla docker container
 * port 8888: Notebook Server
 * port 8787: DASK Scheduler Dashboard
