@@ -88,6 +88,9 @@ Limitation:  Depends on naming convention, single instance of DASK cluster and V
 dask_scheduler_name=`kubectl get vs -l app=dask -ojsonpath='{.items[0].metadata.name}'`
 kubectl port-forward -n kubeflow-user svc/${dask_scheduler_name} 9087:8787 &
 kubectl port-forward -n kubeflow-user svc/${dask_scheduler_name}-ui 9080:80 &
+
+# print URI for accessing the dask scheduler
+echo "http://localhost:8080`k-get vs ${dask_scheduler_name} -ojsonpath='{.spec.http[0].match[0].uri.prefix}'`"
 ```
 
 
