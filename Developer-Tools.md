@@ -60,6 +60,29 @@ Reference: Example of working [`dask-labextension` in Docker container](https://
 }
 ```
 
+## Useful alias commands
+### List all not ready pods
+```
+alias ls-notready='kubectl get pod -A | grep -v Run'
+```
+
+### Monitor/clean-up DASK related k8s objects
+```
+# alias to see dask related resources 
+alias show_dask='echo ">>pods:" && kubectl get pod -l app=dask \
+  && echo -e "\n>>services:" && kubectl get svc -l app=dask \
+  && echo -e "\n>>envoyfilter:" && kubectl get envoyfilter -l app=dask \
+  && echo -e "\n>>virtualservice:" && kubectl get virtualservice -l app=dask'
+
+# alias to manually delete dask related resources
+alias clean_dask='echo ">>pods:" && kubectl delete pod -l app=dask \
+  && echo -e "\n>>services:" && kubectl delete svc -l app=dask \
+  && echo -e "\n>>envoyfilter:" && kubectl delete envoyfilter -l app=dask \
+  && echo -e "\n>>virtualservice:" && kubectl delete virtualservice -l app=dask'
+ 
+```
+
+
 # Build Package
 
 ## Create Release tag
@@ -202,26 +225,4 @@ To show dashboard
 ```
 istioctl dashboard kiali
 
-```
-
-## Useful alias
-### List all not ready pods
-```
-alias ls-notready='kubectl get pod -A | grep -v Run'
-```
-
-### Monitor/clean-up DASK related k8s objects
-```
-# alias to see dask related resources 
-alias show_dask='echo ">>pods:" && kubectl get pod -l app=dask \
-  && echo -e "\n>>services:" && kubectl get svc -l app=dask \
-  && echo -e "\n>>envoyfilter:" && kubectl get envoyfilter -l app=dask \
-  && echo -e "\n>>virtualservice:" && kubectl get virtualservice -l app=dask'
-
-# alias to manually delete dask related resources
-alias clean_dask='echo ">>pods:" && kubectl delete pod -l app=dask \
-  && echo -e "\n>>services:" && kubectl delete svc -l app=dask \
-  && echo -e "\n>>envoyfilter:" && kubectl delete envoyfilter -l app=dask \
-  && echo -e "\n>>virtualservice:" && kubectl delete virtualservice -l app=dask'
- 
 ```
