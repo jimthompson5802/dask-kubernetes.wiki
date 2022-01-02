@@ -16,6 +16,7 @@ git clone https://github.com/jimthompson5802/kubeflow_lab \
   && pip install -e dask-kubernetes \
   && git clone https://github.com/jimthompson5802/dask_kubeflow \
   && pushd dask_kubeflow \
+  && git checkout enable-kubeflow \
   && git config credential.helper 'cache --timeout=7200' \
   && popd
 ```
