@@ -60,7 +60,7 @@ Reference: Example of working [`dask-labextension` in Docker container](https://
 }
 ```
 
-# Useful alias commands
+# Development Aids
 ## List all not ready pods
 ```
 alias ls-notready='kubectl get pod -A | grep -v Run'
