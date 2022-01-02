@@ -90,7 +90,7 @@ kubectl port-forward -n kubeflow-user svc/${dask_scheduler_name} 9087:8787 &
 kubectl port-forward -n kubeflow-user svc/${dask_scheduler_name}-ui 9080:80 &
 
 # print URI for accessing the dask scheduler
-echo "http://localhost:8080`k-get vs ${dask_scheduler_name} -ojsonpath='{.spec.http[0].match[0].uri.prefix}'`"
+echo "http://localhost:7080`k-get vs ${dask_scheduler_name} -ojsonpath='{.spec.http[0].match[0].uri.prefix}'`"
 ```
 
 
