@@ -74,7 +74,7 @@ alias ls-notready='kubectl get pod -A | grep -v Run'
 ## Monitor/clean-up DASK related k8s objects
 ```
 # alias to see dask related resources 
-alias show_dask='echo ">>pods:" && kubectl get pod -l app=dask \
+alias show_dask='echo ">>pods:" && kubectl get pod -o wide -l app=dask \
   && echo -e "\n>>services:" && kubectl get svc -l app=dask \
   && echo -e "\n>>envoyfilter:" && kubectl get envoyfilter -l app=dask \
   && echo -e "\n>>virtualservice:" && kubectl get virtualservice -l app=dask'
