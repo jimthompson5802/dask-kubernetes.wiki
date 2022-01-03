@@ -1,6 +1,10 @@
 # Scope of Change
 Add support to create `istio` resources required to facilitate communications among client-scheduler-worker pods in a `kubeflow` enabled kubernetes cluster.  Change centered around updating the `Scheduler` class and the kubernetes YAML template file.
 
+Expect to address these issues:
+* https://github.com/dask/dask-kubernetes/issues/197
+* https://github.com/dask/dask-kubernetes/issues/361
+
 ## Data Structures
 
 * Added `kubeflow` section to `dask-kubernetes`'s `kubenetes.yaml` template file.
