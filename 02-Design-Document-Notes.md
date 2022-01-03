@@ -26,9 +26,6 @@ Expect to address these issues:
   * `_create_kubeflow_resources()` if `kubeflow.enable_kubeflow_support == True` creates the k8s resources required to support `kubeflow` when Dask Scheduler object is created.
   * `_delete_kubeflow_resources()` removes `kubeflow` resources when Dask Scheduler object is terminated.
 
-
-
-
 # Limitations:
 
 ## `dask-labextension`
@@ -40,5 +37,7 @@ Expect to address these issues:
 * Unable to access `KubeCluster` using the browser with the `VirtualService` defined URI.
 * Using `kubectl port-forward` able to access the `KubeCluster` scheduler dashboard with a browser.
 
-
-
+# Development Environment
+* `k3d` kubernetes cluster with `k8s 1.21.x`
+* `kubeflow 1.4`
+* `istio 1.9`
