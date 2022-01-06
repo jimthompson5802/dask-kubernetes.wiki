@@ -77,13 +77,15 @@ alias ls-notready='kubectl get pod -A | grep -v Run'
 alias show_dask='echo ">>pods:" && kubectl get pod -o wide -l app=dask \
   && echo -e "\n>>services:" && kubectl get svc -l app=dask \
   && echo -e "\n>>envoyfilter:" && kubectl get envoyfilter -l app=dask \
-  && echo -e "\n>>virtualservice:" && kubectl get virtualservice -l app=dask'
+  && echo -e "\n>>virtualservice:" && kubectl get virtualservice -l app=dask \
+  && echo -e "\n>>poddistruptionbudget:" && kubectl get pdb'
 
 # alias to manually delete dask related resources
 alias clean_dask='echo ">>pods:" && kubectl delete pod -l app=dask \
   && echo -e "\n>>services:" && kubectl delete svc -l app=dask \
   && echo -e "\n>>envoyfilter:" && kubectl delete envoyfilter -l app=dask \
-  && echo -e "\n>>virtualservice:" && kubectl delete virtualservice -l app=dask'
+  && echo -e "\n>>virtualservice:" && kubectl delete virtualservice -l app=dask \
+  && echo -e "\n>>poddisruptionbudget:" && k-del pdb `k-get pdb -o jsonpath="{.items[*].metadata.name}"`'
  
 ```
 
